@@ -2,7 +2,7 @@
 slug: scvi-tools-v1-5
 title: "scvi-tools 1.5 release"
 description: "scvi-tools 1.5 adds the DRVI and JointEmbeddingSCVI models and out-of-core training with annbatch, removes JAX, and rounds up DiagVI, differential abundance and fixes from the 1.4.x releases."
-date: 2026-12-29
+date: 2026-07-09
 author: Ori Kronfeld
 tags: [scvi-tools, release]
 ---
@@ -148,7 +148,7 @@ Two hardware options were added in 1.4.2:
 - **Apple silicon:** `scvi.model.mlxSCVI` is an experimental version of scVI built on Apple's MLX framework. It has the same high-level interface as `SCVI` but may lack some of its features.
 - **TPU:** scvi-tools can run on TPUs.
 
-Version 1.4.3 added support for Python 3.14 and pandas 3.
+Version 1.4.3 added support for Python 3.14 and pandas 3. Version 1.4.1 added MLflow support, and MuData support in hyperparameter tuning with Ray (`scvi.autotune`).
 
 See the section on alternative backends in the [scVI user guide](https://docs.scvi-tools.org/en/stable/user_guide/models/scvi.html).
 
@@ -162,7 +162,7 @@ The method estimates the density of each sample or group in the latent space and
 
 Figure 7: Differential abundance between CMV-positive and CMV-negative donors, computed with totalANVI on a CITE-seq dataset of T cells. Bars show the mean log ratio per cell type in the three tissues with the strongest signal, labeled SPL, BMA and MLN. Positive values mean enrichment in CMV-positive donors. Error bars are standard errors across cells, not across donors.
 
-See the [totalANVI tutorial](https://docs.scvi-tools.org/en/stable/tutorials/notebooks/multimodal/totalanvi.html).
+Since 1.4.3, totalANVI also accepts MuData objects. See the [totalANVI tutorial](https://docs.scvi-tools.org/en/stable/tutorials/notebooks/multimodal/totalanvi.html).
 
 ## 5. Fixes that can change your results
 
